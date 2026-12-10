@@ -52,7 +52,7 @@ export async function onRequest(context) {
     return jsonResponse({ error: 'Method Not Allowed' }, 405);
   }
 
-  const apiKey = env.DEEPSEEK_API_KEY;
+  const apiKey = (env.DEEPSEEK_API_KEY || '').trim().replace(/^["']|["']$/g, '');
   if (!apiKey) {
     return jsonResponse({ error: '未配置 DEEPSEEK_API_KEY 环境变量' }, 500);
   }
