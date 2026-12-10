@@ -25,6 +25,7 @@
       --radius: 19.2px;
       --radius-sm: 12.8px;
       --radius-pill: 9999px;
+      --about-gap: 16px;
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -49,12 +50,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 64px;
+      padding: 0;
     }
 
     .nav-container {
       max-width: 1120px;
       width: 100%;
+      padding: 0 64px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -162,7 +164,7 @@
     .about-layout {
       display: flex;
       flex-direction: column;
-      gap: 12.8px;
+      gap: 24px;
       height: 100%;
       justify-content: flex-start;
       padding: 16px 0 0;
@@ -172,14 +174,23 @@
       display: grid;
       grid-template-columns: 60% 40%;
       gap: 32px;
-      align-items: center;
+      align-items: end;
     }
 
+    /* 行内文字自带半行距（下半行距+上半行距），用 margin 抵消后让各处视觉间距统一为 --about-gap */
     .about-text {
       display: flex;
       flex-direction: column;
-      gap: 12.8px;
+      gap: 0;
     }
+
+    /* 3.36px（角色行下半行距）+ 5.04px（描述行上半行距） */
+    .about-text > .about-desc { margin-top: calc(var(--about-gap) - 8.4px); }
+    /* 5.04px + 1.84px（学校行上半行距） */
+    .about-text > .about-meta { margin-top: calc(var(--about-gap) - 6.88px); }
+    /* 1.84px（学校行下半行距） */
+    .about-text > .about-stats { margin-top: calc(var(--about-gap) - 1.84px); }
+    .about-text > .about-actions { margin-top: 24px; }
 
     .about-greeting {
       font-size: 3.5rem;
@@ -197,10 +208,9 @@
     }
 
     .about-desc {
-      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      font-size: clamp(0.8rem, 1.1vw, 0.92rem);
       color: var(--text-secondary);
-      line-height: 19.2px;
-      max-width: 448px;
+      line-height: 1.85;
       text-align: justify;
       text-justify: inter-ideograph;
     }
@@ -208,14 +218,12 @@
     .about-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 0px;
       letter-spacing: 0.4px;
     }
 
     .about-actions {
       display: flex;
       gap: 11.2px;
-      margin-top: 6.4px;
     }
 
     .about-actions .btn-pill {
@@ -240,6 +248,7 @@
       justify-content: center;
       gap: 6.4px;
       font-family: inherit;
+      text-decoration: none;
       background: transparent;
       color: var(--text-primary);
     }
@@ -350,11 +359,8 @@
     }
 
     .about-matcher {
-      margin-top: auto;
+      margin-top: 0;
       margin-bottom: 4px;
-      position: sticky;
-      bottom: 4px;
-      z-index: 5;
       border-radius: 16px;
       background: rgba(37, 99, 235, 0.03);
       backdrop-filter: blur(16px);
@@ -426,8 +432,9 @@
 
     .matcher-input {
       flex: 1;
+      width: 100%;
       max-width: none;
-      padding: 9.6px 14.4px;
+      padding: 9.6px 40px 9.6px 14.4px;
       border: 1px solid rgba(0,0,0,0.08);
       border-radius: var(--radius-pill);
       background: rgba(255,255,255,0.8);
@@ -436,6 +443,39 @@
       color: var(--text-primary);
       outline: none;
       transition: var(--transition);
+    }
+
+    .matcher-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      min-width: 0;
+    }
+
+    .matcher-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.06);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .matcher-clear.show { display: flex; }
+
+    .matcher-clear:hover {
+      background: rgba(0,0,0,0.12);
+      color: var(--text-primary);
     }
 
     .matcher-input:focus {
@@ -511,8 +551,8 @@
     /* 优势页面 - 雷达图 + 三栏 */
     .advantages-grid {
       display: grid;
-      grid-template-columns: 35fr 30fr 35fr;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+      align-items: center;
       gap: 28.8px;
       min-height: 100%;
       padding: 16px 1px;
@@ -523,22 +563,18 @@
       right: 48px;
     }
 
-    .advantage-col {
+    .adv-col {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 16px;
       min-width: 0;
-    }
-
-    .advantage-col-left,
-    .advantage-col-right {
       align-self: center;
     }
 
     .radar-container {
       position: relative;
-      width: 272px;
-      height: 272px;
+      width: 300px;
+      height: 300px;
       margin: 0 auto;
       align-self: center;
       background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.06), rgba(37, 99, 235, 0) 72%);
@@ -578,10 +614,10 @@
 
     .advantage-card {
       text-align: left;
-      padding: 17.6px 20.8px;
+      padding: 16px 18.4px;
       display: flex;
       align-items: flex-start;
-      gap: 12.8px;
+      gap: 11.2px;
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       border: 1px solid rgba(0, 0, 0, 0.06);
       border-radius: 12.8px;
@@ -619,8 +655,9 @@
     }
 
     .adv-title {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
+      line-height: 1.4;
       margin-bottom: 6.4px;
       display: flex;
       align-items: center;
@@ -646,16 +683,17 @@
     }
 
     .adv-desc {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       color: var(--text-secondary);
-      line-height: 1.75;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
     }
 
     .adv-stats {
       display: flex;
       flex-wrap: nowrap;
       gap: 6.4px;
-      margin-top: 12.8px;
+      margin-top: 10.4px;
       overflow: hidden;
     }
 
@@ -665,16 +703,16 @@
       gap: 3.2px;
       background: rgba(37, 99, 235, 0.06);
       border-radius: 16px;
-      padding: 3.2px 9.6px;
+      padding: 3.6px 10.4px;
       white-space: nowrap;
       flex-shrink: 0;
-      font-size: 8.8px;
+      font-size: 9.6px;
       color: #9ca3af;
     }
 
     .adv-stat b {
       color: #2563eb;
-      font-size: 9.6px;
+      font-size: 10.4px;
       font-weight: 700;
       margin-right: 0;
     }
@@ -759,6 +797,27 @@
       flex-wrap: wrap;
     }
 
+    /* 完整职责文案：两栏卡片，长文案可读 */
+    .duty-cards.duty-cards-full {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .duty-cards.duty-cards-full .duty-card {
+      flex: none;
+      min-width: 0;
+    }
+
+    .duty-cards.duty-cards-full .duty-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .duty-cards.duty-cards-full .duty-desc {
+      font-size: 10.4px;
+      line-height: 1.65;
+    }
+
     .duty-card {
       flex: 1;
       min-width: 120px;
@@ -805,6 +864,26 @@
       flex-wrap: wrap;
     }
 
+    /* B/C 端分组：上下两行 */
+    .related-list.related-list-grouped {
+      flex-direction: column;
+      gap: 9.6px;
+    }
+
+    .rel-group-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 5.6px;
+    }
+
+    .rel-group-title {
+      font-size: 8.8px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
     .rel-card {
       background: #fff;
       border: 1px solid rgba(0, 0, 0, 0.08);
@@ -814,6 +893,12 @@
     }
 
     .rel-card.clickable { cursor: pointer; }
+
+    .rel-card.rel-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
 
     .rel-card.clickable:hover {
       border-color: rgba(37, 99, 235, 0.35);
@@ -883,6 +968,21 @@
       transition: transform 0.4s ease;
       display: block;
     }
+
+    .shot-empty {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #9ca3af;
+      font-size: 0.85rem;
+      background: repeating-linear-gradient(45deg, #f7f8fa, #f7f8fa 12px, #f1f3f6 12px, #f1f3f6 24px);
+    }
+
+    .shot-empty i { font-size: 1.6rem; opacity: 0.55; }
 
     .project-row:hover .project-screenshot img { transform: scale(1.02); }
 
@@ -991,6 +1091,21 @@
       justify-content: center;
       min-height: 0;
     }
+
+    .dm-main-empty {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #9ca3af;
+      font-size: 0.9rem;
+      background: repeating-linear-gradient(45deg, #f7f8fa, #f7f8fa 14px, #f1f3f6 14px, #f1f3f6 28px);
+    }
+
+    .dm-main-empty i { font-size: 2rem; opacity: 0.5; }
 
     .dm-main img {
       max-width: 100%;
@@ -1975,7 +2090,7 @@
       }
       .about-matcher {
         position: static;
-        margin-top: 12.8px;
+        margin-top: 0;
       }
       .advantages-grid {
         grid-template-columns: 1fr;
@@ -1988,7 +2103,7 @@
         height: 240px;
         order: -1;
       }
-      .advantage-col {
+      .adv-col {
         display: contents;
       }
       .advantage-card { padding: 16px 19.2px; }
@@ -2002,7 +2117,7 @@
     }
 
     @media (max-width: 614px) {
-      .navbar { padding: 0 32px; }
+      .nav-container { padding: 0 32px; }
       .nav-menu {
         display: none;
         position: absolute;
@@ -2022,7 +2137,7 @@
       .section { left: 32px; right: 32px; bottom: 16px; }
       .about-greeting { font-size: 2.5rem; }
       .about-role { font-size: 1.35rem; }
-      .about-desc { font-size: 0.9rem; line-height: 19.2px; text-align: justify; text-justify: inter-ideograph; }
+      .about-desc { font-size: 0.85rem; line-height: 1.8; text-align: justify; text-justify: inter-ideograph; }
       .about-meta { font-size: 0.75rem; }
       .timeline-header { flex-direction: column; }
       .matcher-box { flex-direction: column; align-items: stretch; }
@@ -2068,7 +2183,7 @@
               <div class="about-role">AI Product Manager</div>
             </div>
             <div class="about-desc">
-              技术+AI产品复合背景，5年产品+7年前端经验，持有PMP/NPDP/心理学认证。理解LLM/Agent/RAG原理，深度实践VibeCoding。主导AI合同审查平台、多模态估价系统、AI备课助手、电商营销SaaS等多个0-1 AI产品落地，兼具代码能力与产品思维。
+              5年产品+7年前端经验，具备技术实现+产品设计+AI应用三重视角，擅长需求调研/AI产品全生命周期管理/流程标准化，持有PMP/NPDP/心理学认证。主导AI合同审查平台、多模态估价系统、B2B销售CRM、电商营销SaaS等多个0-1 AI产品落地。深度实践VibeCoding，以模型能力边界为纲，覆盖 Prompt 工程、RAG 检索增强、Agent 任务编排、微调适配与多模态输入，延伸至评测体系、成本控制与合规治理。
             </div>
             <div class="about-meta">中国地质大学 · 计算机科学与技术</div>
             <div class="about-stats">
@@ -2094,9 +2209,9 @@
               </div>
             </div>
             <div class="about-actions">
-              <button class="btn-pill" id="downloadBtn">
+              <a class="btn-pill" id="downloadBtn" href="李勰简历.pdf" download="李勰简历.pdf">
                 <i class="fas fa-download"></i> 下载简历
-              </button>
+              </a>
               <div class="contact-dropdown-wrap">
                 <button class="btn-pill btn-pill-primary" id="contactBtn">
                   <i class="fas fa-envelope"></i> 联系我
@@ -2142,7 +2257,12 @@
             <div class="about-matcher-tip">粘贴JD，查看与岗位的匹配度</div>
           </div>
           <div class="matcher-box">
-            <input type="text" class="matcher-input" id="matcherInput" placeholder="粘贴您的JD，查看与岗位之间的匹配度">
+            <div class="matcher-input-wrap">
+              <input type="text" class="matcher-input" id="matcherInput" placeholder="粘贴您的JD，查看与岗位之间的匹配度">
+              <button type="button" class="matcher-clear" id="matcherClear" aria-label="清空JD" title="清空JD">
+                <i class="fas fa-xmark"></i>
+              </button>
+            </div>
             <button class="btn-match" id="matchBtn">
               <span id="matchBtnText">开始匹配 <i class="fas fa-arrow-right"></i></span>
             </button>
@@ -2160,40 +2280,48 @@
     <!-- 个人优势 -->
     <section class="section" id="section-advantages">
       <div class="advantages-grid">
-        <div class="advantage-col advantage-col-left">
+        <div class="adv-col">
           <div class="advantage-card" data-adv="0">
             <div class="adv-icon"><i class="fas fa-user-tie"></i></div>
             <div class="adv-content">
-              <div class="adv-title">复合型AI产品专家 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="95"></span></span></div>
-              <div class="adv-desc">5年产品+7年前端复合背景，具备需求→架构→工程落地的全链路闭环能力。兼具技术理解力与产品商业思维，覆盖AI产品/FDE/前端三个求职方向。</div>
+              <div class="adv-title">实战背景：产品 × 前端复合 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="95"></span></span></div>
+              <div class="adv-desc">5年产品管理+7年前端开发复合经历，具备技术实现、产品设计与AI应用三重视角，能从业务场景定义产品，也能从技术可行性反推方案边界。</div>
               <div class="adv-stats">
-                <span class="adv-stat"><b>10年+</b>复合经验</span>
-                <span class="adv-stat"><b>5个</b>0-1项目</span>
-                <span class="adv-stat"><b>3个</b>方向覆盖</span>
+                <span class="adv-stat"><b>10年+</b>复合经历</span>
+                <span class="adv-stat"><b>5个</b>0-1产品</span>
               </div>
             </div>
           </div>
           <div class="advantage-card" data-adv="1">
-            <div class="adv-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="adv-icon"><i class="fas fa-search"></i></div>
             <div class="adv-content">
-              <div class="adv-title">架构设计与平台化 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="90"></span></span></div>
-              <div class="adv-desc">主导ContractHub"通用引擎+可插拔行业包"架构，一套平台覆盖法律/金融/HR多行业。AMS组件库从0到1搭建，30+通用组件统一多业务线UI标准。</div>
+              <div class="adv-title">业务洞察与场景挖掘力 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="92"></span></span></div>
+              <div class="adv-desc">擅长竞品研究、业务流程拆解与用户任务分析，锁定二手房居间合同「每单必签、纠纷集中」场景，设计ContractHub-AI六维风险模型，覆盖40类高频风险点。</div>
               <div class="adv-stats">
-                <span class="adv-stat"><b>1套</b>平台多行业</span>
-                <span class="adv-stat"><b>30+</b>组件库</span>
-                <span class="adv-stat"><b>35%</b>效率提升</span>
+                <span class="adv-stat"><b>6维</b>风控模型</span>
+                <span class="adv-stat"><b>40类</b>风险点</span>
               </div>
             </div>
           </div>
           <div class="advantage-card" data-adv="2">
-            <div class="adv-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="adv-icon"><i class="fas fa-layer-group"></i></div>
             <div class="adv-content">
-              <div class="adv-title">数据分析与驱动 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="88"></span></span></div>
-              <div class="adv-desc">主导多模态AI估价系统，覆盖1000+业务场景、数万次在线调用。建立数据标注与模型评估体系，核心场景误差率较人工估价下降5.2%。</div>
+              <div class="adv-title">AI产品规划与架构设计力 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="95"></span></span></div>
+              <div class="adv-desc">擅长把业务场景拆成可落地的AI方案并划清模型边界，统筹图像识别、房源匹配、估价推理多Agent协作，搭建标准化估价流程并对齐双端路径。</div>
               <div class="adv-stats">
-                <span class="adv-stat"><b>1000+</b>场景</span>
-                <span class="adv-stat"><b>数万次</b>调用</span>
-                <span class="adv-stat"><b>5.2%</b>误差率优化</span>
+                <span class="adv-stat"><b>1000+</b>小区覆盖</span>
+                <span class="adv-stat"><b>5.2%</b>误差率降</span>
+              </div>
+            </div>
+          </div>
+          <div class="advantage-card" data-adv="3">
+            <div class="adv-icon"><i class="fas fa-code"></i></div>
+            <div class="adv-content">
+              <div class="adv-title">技术理解与产品转译力 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="90"></span></span></div>
+              <div class="adv-desc">擅长在业务与研发之间双向翻译，无纸化签约对接第三方电子合同API，打通C端看房后直接签约、合同回传B端的全链路；组件库沉淀20+通用组件。</div>
+              <div class="adv-stats">
+                <span class="adv-stat"><b>40%</b>效率提升</span>
+                <span class="adv-stat"><b>20+</b>组件</span>
               </div>
             </div>
           </div>
@@ -2205,28 +2333,38 @@
             <div class="radar-center-text">综合评分</div>
           </div>
         </div>
-        <div class="advantage-col advantage-col-right">
-          <div class="advantage-card" data-adv="3">
-            <div class="adv-icon"><i class="fas fa-rocket"></i></div>
-            <div class="adv-content">
-              <div class="adv-title">技术栈与高效交付 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="92"></span></span></div>
-              <div class="adv-desc">VibeCoding深度实践者，Cursor+Claude Code全栈交付，1周6页Demo。前端（React/Vue/Next.js/TS）+ AI（Agent/RAG/MCP）双栈支撑高效落地。</div>
-              <div class="adv-stats">
-                <span class="adv-stat"><b>VibeCoding</b>全栈交付</span>
-                <span class="adv-stat"><b>Agent/RAG/MCP</b></span>
-              </div>
-            </div>
-          </div>
+        <div class="adv-col">
           <div class="advantage-card" data-adv="4">
             <div class="adv-icon"><i class="fas fa-certificate"></i></div>
             <div class="adv-content">
-              <div class="adv-title">专业认证 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="85"></span></span></div>
-              <div class="adv-desc">持有PMP、NPDP、大模型应用开发工程师及心理学认证。系统化方法论支撑复杂AI产品的规划与交付。</div>
+              <div class="adv-title">专业优势与资质 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="88"></span></span></div>
+              <div class="adv-desc">持有PMP、NPDP、大模型应用开发工程师认证，深度实践Agent工作流、RAG、Prompt工程与LoRA微调，Vibe Coding让MVP验证周期缩短至周级。</div>
               <div class="adv-stats">
                 <span class="adv-stat"><b>PMP</b></span>
                 <span class="adv-stat"><b>NPDP</b></span>
-                <span class="adv-stat"><b>大模型工程师</b></span>
-                <span class="adv-stat"><b>心理学认证</b></span>
+                <span class="adv-stat"><b>大模型认证</b></span>
+              </div>
+            </div>
+          </div>
+          <div class="advantage-card" data-adv="5">
+            <div class="adv-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="adv-content">
+              <div class="adv-title">AI产品评测与风险控制力 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="85"></span></span></div>
+              <div class="adv-desc">围绕字段抽取、矛盾识别、证据定位定义指标与标注规则，设计置信度分档与人工确认机制，前置识别数据隐私、权限与可解释性风险。</div>
+              <div class="adv-stats">
+                <span class="adv-stat"><b>置信度</b>分档</span>
+                <span class="adv-stat"><b>低置信</b>强制复核</span>
+              </div>
+            </div>
+          </div>
+          <div class="advantage-card" data-adv="6">
+            <div class="adv-icon"><i class="fas fa-users"></i></div>
+            <div class="adv-content">
+              <div class="adv-title">项目统筹与跨部门推动力 <span class="adv-score-bar"><span class="adv-score-fill" style="width: 0%" data-target="82"></span></span></div>
+              <div class="adv-desc">擅长在组织阻力大、资源协调难的条件下推进跨部门事项，协调产品、前端、后端及第三方服务商落地无纸化签约，需求变更时收敛方案控制蔓延。</div>
+              <div class="adv-stats">
+                <span class="adv-stat"><b>跨部门</b>协同</span>
+                <span class="adv-stat"><b>范围</b>收敛</span>
               </div>
             </div>
           </div>
@@ -2242,7 +2380,7 @@
           <div class="timeline-content glass-card">
             <div class="timeline-header">
               <div class="timeline-title">AI产品全链路实践</div>
-              <div class="timeline-period">2026.03 - 至今</div>
+              <div class="timeline-period">2025.09 - 至今</div>
             </div>
             <div class="timeline-role">独立学习与实践</div>
             <div class="timeline-summary">系统学习并落地AI核心技术体系，独立主导多个垂直场景Agent产品从0到1</div>
@@ -2269,19 +2407,31 @@
               <div class="related-list">
                 <div class="rel-card clickable" data-project="contracthub">
                   <div class="rel-name">ContractHub · AI合同审查<i class="fas fa-arrow-right"></i></div>
-                  <div class="rel-tag">四维风险扫描 · 6页Demo · 1周交付</div>
+                  <div class="rel-tag">通用引擎+行业包 · 六维40类 · 6页Demo</div>
+                </div>
+                <div class="rel-card clickable" data-project="youju">
+                  <div class="rel-name">有据 · AI人才评价检验<i class="fas fa-arrow-right"></i></div>
+                  <div class="rel-tag">1435行PRD · 12页面原型 · 四层指标</div>
+                </div>
+                <div class="rel-card clickable" data-project="creditlens">
+                  <div class="rel-name">信鉴 · 银行贷前尽调核验<i class="fas fa-arrow-right"></i></div>
+                  <div class="rel-tag">一致性矩阵 · 50户评测集 · F1 94%</div>
+                </div>
+                <div class="rel-card clickable" data-project="crm">
+                  <div class="rel-name">循迹 CRM · AI销售跟进<i class="fas fa-arrow-right"></i></div>
+                  <div class="rel-tag">8页面 · 9张表 · 录入5分钟到30秒</div>
+                </div>
+                <div class="rel-card clickable" data-project="lingxi">
+                  <div class="rel-name">灵析 · AI电商营销SaaS<i class="fas fa-arrow-right"></i></div>
+                  <div class="rel-tag">5大模块 · 8大功能 · 小红书+抖音</div>
                 </div>
                 <div class="rel-card clickable" data-project="zhike">
                   <div class="rel-name">智课 · AI备课助手<i class="fas fa-arrow-right"></i></div>
-                  <div class="rel-tag">学情追问引擎 · 5大功能模块</div>
+                  <div class="rel-tag">学情追问引擎 · 五维AI评分 · 7大模块</div>
                 </div>
-                <div class="rel-card clickable" data-project="travelmap">
-                  <div class="rel-name">AI旅行助手Agent<i class="fas fa-arrow-right"></i></div>
-                  <div class="rel-tag">Agent编排 · 开发效率提升60%</div>
-                </div>
-                <div class="rel-card clickable" data-project="lingxi">
-                  <div class="rel-name">灵析 · AI营销SaaS<i class="fas fa-arrow-right"></i></div>
-                  <div class="rel-tag">8大功能模块 · 双平台GEO</div>
+                <div class="rel-card clickable" data-project="travel">
+                  <div class="rel-name">AI旅行助手 Agent<i class="fas fa-arrow-right"></i></div>
+                  <div class="rel-tag">Agent编排 · 结构化路书 · 1周Demo</div>
                 </div>
               </div>
             </div>
@@ -2294,36 +2444,70 @@
               <div class="timeline-title">北京我爱我家房地产经纪有限公司</div>
               <div class="timeline-period">2018.04 - 至今</div>
             </div>
-            <div class="timeline-role">产品经理 & 前端工程师</div>
-            <div class="timeline-summary">全端产品负责人，统筹C端用户体验与B端系统建设</div>
-            <div class="duty-cards">
-              <div class="duty-card d-blue">
-                <div class="duty-title">全端产品管理</div>
-                <div class="duty-desc">主导相寓App/小程序/官网全端产品，核心功能渗透率提升25%</div>
-              </div>
+            <div class="timeline-role">产品经理 & 前端工程师｜房地产｜产品设计部｜汇报总监</div>
+            <div class="timeline-summary">5 年产品管理 + 7 年前端开发复合经历，负责相寓全端产品与 AMS 系统建设</div>
+            <div class="duty-cards duty-cards-full">
               <div class="duty-card d-green">
-                <div class="duty-title">前端工程化</div>
-                <div class="duty-desc">AMS前端组件库从0到1搭建，30+通用组件，开发效率提升35%</div>
+                <div class="duty-title">需求调研及管理</div>
+                <div class="duty-desc">以链家为对标完成竞品与体验分析，汇总多部门需求并输出原型、流程图与需求文档；用需求判定 5 要素与需求管理 6 步管控变更，解决需求频繁变更导致的延期风险。</div>
               </div>
               <div class="duty-card d-orange">
-                <div class="duty-title">AI产品探索</div>
-                <div class="duty-desc">参与二手房估价平台模型设计，协同算法团队制定多模态数据集标准</div>
+                <div class="duty-title">0-1产品规划与设计</div>
+                <div class="duty-desc">从 0 到 1 建设官网、M 站、小程序、APP，累计支撑 5 个产品开发与数十次迭代；上线 VR 看房与电子签约，建设支付路由支撑租金、押金等多费用场景。</div>
+              </div>
+              <div class="duty-card d-blue">
+                <div class="duty-title">业务流程标准化</div>
+                <div class="duty-desc">梳理 AMS 各业务模块，统一 UI 规范并沉淀 20+ 通用组件及复用机制，开发效率提升约 35%。</div>
+              </div>
+              <div class="duty-card d-green">
+                <div class="duty-title">AMS无纸化签约</div>
+                <div class="duty-desc">对接第三方电子合同 API，打通 C 端 APP 看房后直接签约、合同回传 B 端备份与调取，签约周期由约 7 天缩短至 1 天内。</div>
+              </div>
+              <div class="duty-card d-orange">
+                <div class="duty-title">跨部门协调</div>
+                <div class="duty-desc">协同技术、UI、业务三部门推进需求落地，依托研发背景直接参与原型设计；以向上管理借力资源，推动跨部门事项落地。</div>
               </div>
               <div class="duty-card d-purple">
-                <div class="duty-title">业务流程优化</div>
-                <div class="duty-desc">推动无纸化签约上线，经纪人人均作业效率提升40%</div>
+                <div class="duty-title">AI产品项目管理</div>
+                <div class="duty-desc">统筹二手房 AI 估价平台（1000+ 小区、12 万成交样本，误差率降低 5.2%）与 AI 合同审查平台（通用引擎 + 可插拔行业包双层架构）。</div>
               </div>
             </div>
             <div class="related-projects">
               <div class="related-title">关联项目</div>
-              <div class="related-list">
-                <div class="rel-card clickable" data-project="valuation">
-                  <div class="rel-name">二手房智能估价平台<i class="fas fa-arrow-right"></i></div>
-                  <div class="rel-tag">多模态AI · 1000+小区 · 误差率5.2%</div>
+              <div class="related-list related-list-grouped">
+                <div class="rel-group">
+                  <div class="rel-group-title">B 端 · 平台与系统</div>
+                  <div class="rel-group-cards">
+                    <div class="rel-card clickable" data-project="valuation">
+                      <div class="rel-name">二手房智能估价平台<i class="fas fa-arrow-right"></i></div>
+                      <div class="rel-tag">1000+小区 · 12万成交样本 · 误差率5.2%</div>
+                    </div>
+                    <div class="rel-card clickable" data-project="contracthub">
+                      <div class="rel-name">ContractHub · AI合同审查<i class="fas fa-arrow-right"></i></div>
+                      <div class="rel-tag">通用引擎+行业包 · 六维40类风险</div>
+                    </div>
+                    <div class="rel-card">
+                      <div class="rel-name">AMS资产管理系统</div>
+                      <div class="rel-tag">20+组件 · 效率35% · 无纸化签约</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="rel-card">
-                  <div class="rel-name">AMS资产管理系统</div>
-                  <div class="rel-tag">30+组件 · 效率35%</div>
+                <div class="rel-group">
+                  <div class="rel-group-title">C 端 · 相寓产品矩阵</div>
+                  <div class="rel-group-cards">
+                    <a class="rel-card clickable rel-link" href="https://www.1zu.com" target="_blank" rel="noopener noreferrer">
+                      <div class="rel-name">相寓官网<i class="fas fa-arrow-up-right-from-square"></i></div>
+                      <div class="rel-tag">官网 · 在线租房服务</div>
+                    </a>
+                    <a class="rel-card clickable rel-link" href="https://apps.apple.com/cn/app/%E7%9B%B8%E5%AF%93-%E7%BE%8E%E5%A5%BD%E7%A7%9F-%E7%94%9F%E6%B4%BB/id1050933856" target="_blank" rel="noopener noreferrer">
+                      <div class="rel-name">相寓 APP<i class="fas fa-arrow-up-right-from-square"></i></div>
+                      <div class="rel-tag">App Store · iOS 客户端</div>
+                    </a>
+                    <div class="rel-card clickable" id="mpCard" data-mp="OoGXENCZOdG3pAC">
+                      <div class="rel-name">相寓小程序<i class="fas fa-qrcode"></i></div>
+                      <div class="rel-tag">微信小程序 · 点击复制路径</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2336,16 +2520,16 @@
               <div class="timeline-title">北京多米音乐</div>
               <div class="timeline-period">2015.04 - 2018.02</div>
             </div>
-            <div class="timeline-role">前端开发工程师</div>
-            <div class="timeline-summary">负责Web前端开发与多端适配</div>
-            <div class="duty-cards">
+            <div class="timeline-role">前端开发工程师｜数字音乐｜技术研发部｜汇报研发经理</div>
+            <div class="timeline-summary">核心成就：负责多米音乐、偶扑 APP 及官网相关页面开发，围绕产品展示、营销活动及用户互动需求，完成多端页面开发、交互效果实现与上线交付，支持品牌活动传播及产品体验优化。</div>
+            <div class="duty-cards duty-cards-full">
               <div class="duty-card d-blue">
-                <div class="duty-title">多端前端开发</div>
-                <div class="duty-desc">负责多米音乐、偶扑App及广告活动页Web端实现</div>
+                <div class="duty-title">多端页面开发与交互实现</div>
+                <div class="duty-desc">依据产品需求及 UI 设计，使用 JavaScript、jQuery、HTML5、CSS3 等技术完成多米音乐、偶扑 APP 相关 Web 页面及活动页面开发。针对营销活动展示及用户分享传播需求，保障页面视觉还原、交互体验及多终端兼容性。</div>
               </div>
               <div class="duty-card d-green">
-                <div class="duty-title">协作交付</div>
-                <div class="duty-desc">协同后端、测试完成需求评审、迭代开发、测试及上线交付</div>
+                <div class="duty-title">研发协同与上线交付</div>
+                <div class="duty-desc">配合产品、UI、后端及测试团队完成需求评审、页面开发、接口联调、测试修复及上线交付；根据业务需求变化及时调整页面实现方案，保障活动页面及产品功能按计划交付。</div>
               </div>
             </div>
           </div>
@@ -2575,6 +2759,10 @@
             <i class="fas fa-chevron-left"></i>
           </button>
           <img id="dmMainImg" src="" alt="项目截图">
+          <div class="dm-main-empty" id="dmMainEmpty">
+            <i class="fas fa-image"></i>
+            <span>截图待补充</span>
+          </div>
           <button class="dm-arrow dm-next" id="dmNext" aria-label="下一张">
             <i class="fas fa-chevron-right"></i>
           </button>
@@ -2691,53 +2879,28 @@
       }
     });
 
-    // 下载简历
-    const downloadBtn = document.getElementById('downloadBtn');
-    const downloadBtnOriginal = downloadBtn.innerHTML;
-    downloadBtn.addEventListener('click', async () => {
-      downloadBtn.innerHTML = '<span class="loading-spinner-dark"></span> 下载中...';
-      downloadBtn.disabled = true;
-      try {
-        const res = await fetch('李勰简历.pdf');
-        if (!res.ok) throw new Error('fetch failed');
-        const buffer = await res.arrayBuffer();
-        const blob = new Blob([buffer], { type: 'application/octet-stream' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.style.display = 'none';
-        a.href = url;
-        a.download = '李勰简历.pdf';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 3000);
-      } catch (e) {
-        const a = document.createElement('a');
-        a.style.display = 'none';
-        a.href = '李勰简历.pdf';
-        a.download = '李勰简历.pdf';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => document.body.removeChild(a), 100);
-      } finally {
-        setTimeout(() => {
-          downloadBtn.innerHTML = downloadBtnOriginal;
-          downloadBtn.disabled = false;
-        }, 800);
-      }
-    });
-
     // AI匹配器
     const matchBtn = document.getElementById('matchBtn');
     const matchBtnText = document.getElementById('matchBtnText');
     const matcherInput = document.getElementById('matcherInput');
+    const matcherClear = document.getElementById('matcherClear');
+
+    // 输入框有内容时显示清空按钮
+    function syncMatcherClear() {
+      matcherClear.classList.toggle('show', matcherInput.value.length > 0);
+    }
+    matcherInput.addEventListener('input', syncMatcherClear);
+    matcherClear.addEventListener('click', () => {
+      matcherInput.value = '';
+      syncMatcherClear();
+      matcherInput.focus();
+    });
 
     // 示例 JD 标签：点击填入输入框
     document.querySelectorAll('.matcher-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         matcherInput.value = pill.dataset.jd || pill.textContent.trim();
+        syncMatcherClear();
         matcherInput.focus();
       });
     });
@@ -2985,20 +3148,45 @@
     // ===== 项目作品（两栏交替布局） =====
     const projects = [
       {
+        id: 'valuation',
+        icon: 'fa-house-chimney',
+        title: '二手房AI智能估价平台',
+        tag: '产品+AI融合',
+        date: '2024.01-2025.01',
+        color: '#22c55e',
+        tags: ['多模态AI', '估价', '双端'],
+        tech: 'Python · React · LLM',
+        description: '业主卖房的核心障碍不是"不知道值多少"，而是"不信中介给的价"。基于这一判断，产品从立项起定位为"让定价可被验证"，而非单纯追求估价精度，设计业主小程序与经纪人工作台双端方案。',
+        workItems: [
+          '<strong>架构设计：</strong>设计"图像识别抽特征→相似房源匹配→多因子修正→报告生成"分层链路；设计模型评测体系与数据回流闭环（经纪人修正记录、成交价回写等）。',
+          '<strong>可解释性设计：</strong>针对"AI结论不可信"，设计因子级可视化报告，对学区、楼层、装修、地铁等变量做归因拆解，把估价从黑盒数字变成可对客解释的依据；标准化流程降低对资深经纪人经验的依赖，新人也能输出有依据的报价。',
+          '<strong>委托转化设计：</strong>围绕"估价→委托"搭建三段式路径：①结果页以同小区真实成交与建议挂牌价建立信任锚点；②用"业主心理价vs市场价"差额诊断替代直接压价，降低对抗；③报告支持导出分享，供业主家庭内部决策，并在关键节点嵌入一键委托入口。经纪人端按急售程度与预期差做线索分层，高意向业主优先跟进。'
+        ],
+        result: '覆盖北京 <strong>1000+ 小区、12 万条成交样本，估价误差率降低 5.2%</strong>；打通"估价-留资-跟进-成交"链路，经纪人端月均沉淀有效委托线索 800+ 条，使用组委托转化率 38.0%，较未使用组提升 6.8 个百分点。',
+        images: [
+          'images/gujia.png', 'images/gujia1.png', 'images/gujia2.png', 'images/gujia3.png'
+        ],
+        demoUrl: ''
+      },
+      {
         id: 'contracthub',
         icon: 'fa-file-contract',
         title: 'ContractHub · AI合同审查平台',
         tag: '产品+AI融合',
-        date: '2026.06',
+        date: '2024.05-2026.01',
         color: '#2563eb',
         tags: ['SaaS', 'AI', '平台化'],
         tech: 'Next.js · TypeScript · TailwindCSS',
-        description: '面向法律、金融、HR多行业的合同审查SaaS平台，设计"通用引擎+可插拔行业包"架构，一套系统覆盖多场景。独立完成从产品定义、交互设计到前端开发的全链路交付，支持从0生成合同、上传审查、AI对话式修改到复审的完整闭环，VibeCoding模式1周交付6页面可交互Demo。',
+        description: '面向居住交易全链路的 AI 合同审查平台。以二手房居间合同为切入场景，抽象出「通用引擎 + 可插拔行业包」双层架构，同一套引擎可配置切换房地产、法律、金融、人力四类行业规则。',
         workItems: [
-          '<strong>平台架构规划：</strong>将合同生成、解析、风险扫描、报告输出抽象为通用底层逻辑，以行业包注入差异化业务规则，实现审查逻辑与行业知识解耦。',
-          '<strong>四维风险扫描 + AI 业务闭环：</strong>设计主体资质/价款条款/违约责任/争议解决四维评估体系，覆盖 15 类风险条款，支持多方立场切换。'
+          '<strong>场景切入：</strong>基于 7 年居住交易业务经验，锁定「居间合同 + 补充协议」——每单必签、模板固定但补充条款千变万化、纠纷赔付集中，是典型的「高频、高赔付、强监管」场景。放弃大而全的合同管理，只做「审查 + 依据 + 修改建议」这一件事。',
+          '<strong>架构设计：</strong>拆为通用引擎（文档解析 / 条款切分 / 风险识别 / 依据溯源 / 报告生成）与行业包（知识库 / 风险维度 / 评估 Prompt / 立场定义 / 报告模板）两层。新增行业只替换 5 类配置，引擎与页面零改动，解决合同类产品「一个行业一套系统」的重复建设问题。',
+          '<strong>房地产行业包设计：</strong>构建六维风险模型（主体权属 / 价款资金 / 交付过户 / 违约解除 / 经纪服务 / 事实一致性），覆盖 40 类高频风险点。「事实一致性」为房地产独有维度——识别合同声明与不动产登记、网签信息之间的不一致，命中即判定为阻断项而非计入评分。',
+          '<strong>三方立场模型：</strong>针对居间合同的三方结构，设计买方 / 卖方 / 经纪机构三套立场规则，同一份合同按立场重排风险优先级；明确产品定位为中立风险提示，规避经纪机构双重角色利益冲突。',
+          '<strong>VibeCoding 交付：</strong>以 Prompt 驱动方式用 TRAE 完成 6 页面全交互 Demo（合同生成 / 编辑 / 上传审查 / 审查报告 / 法律咨询 / 行业包管理），1 周内从 PRD 推进到可演示产品，审查耗时控制在 30–60 秒。',
+          '<strong>评测口径设计：</strong>不从「准确率」出发，而从历史纠纷赔付反推——按风险类型归因，测算 AI 可提前拦截的比例，核心指标为拦截率、漏报率、人工核验耗时下降三项。'
         ],
-        result: '基于 <strong>VibeCoding 模式，1 周完成包含 6 个页面的可交互 Demo</strong>；验证了单套引擎支撑多行业业务的平台扩展能力。',
+        result: '交付 <strong>6 页面全交互 Demo</strong>，覆盖「生成 → 编辑 → 审查 → 修改 → 复审」完整闭环；行业包架构使新行业接入从「重做一套系统」降为「配置一份规则」；沉淀可复用的行业包方法论（知识库、维度、Prompt、立场、模板五件套）。',
         images: [
           'images/hetong1.png', 'images/hetong2.png', 'images/hetong3.png',
           'images/hetong4.png', 'images/hetong5.png', 'images/hetong6.png',
@@ -3008,42 +3196,20 @@
         demoUrl: ''
       },
       {
-        id: 'valuation',
-        icon: 'fa-house-chimney',
-        title: '二手房智能估价平台',
-        tag: '产品+AI融合',
-        date: '2024-2026',
-        color: '#22c55e',
-        tags: ['多模态AI', '估价', 'Agent'],
-        tech: 'Python · React · LLM',
-        description: '面向业主与经纪人的多模态AI估价系统，融合LLM语义理解+计算机视觉+市场数据，解决传统估价依赖人工经验、效率低、结果不可解释的行业痛点。覆盖新房/二手房/商铺等多业态，核心场景误差率较人工估价下降5.2%，支撑1000+业务场景、数万次在线调用。',
-        workItems: [
-          '<strong>多 Agent 架构 + 全链路体验设计：</strong>统筹图像识别、房源匹配、估价推理的协作流转逻辑。',
-          '<strong>可解释性报告设计：</strong>设计可视化估价报告，将学区、楼层、装修等影响因子透明化输出。',
-          '<strong>模型迭代机制建立：</strong>独立搭建模型评测体系与数据回流链路，完成 2000+ 条业务数据清洗标准化。'
-        ],
-        result: '<strong>覆盖北京 1000+ 小区，误差率下降 5.2%</strong>；经纪人端委托转化率达 67%。',
-        images: [
-          'images/gujia.png', 'images/gujia1.png', 'images/gujia2.png', 'images/gujia3.png'
-        ],
-        demoUrl: ''
-      },
-      {
         id: 'lingxi',
         icon: 'fa-chart-line',
         title: '灵析 · AI 电商营销 SaaS 平台',
         tag: '独立产品/开发者',
-        date: '2026.09',
+        date: '2026.02',
         color: '#14b8a6',
         tags: ['电商AI', '营销', 'SaaS'],
         tech: 'Next.js · TypeScript · TailwindCSS',
-        description: '面向中小电商商家的全链路AI营销平台，覆盖选品分析、爆款内容生成、投放优化到GEO搜索占位的完整营销链路。首发支持小红书电商场景，融合AIGC能力实现从数据洞察到内容生产的自动化闭环，VibeCoding模式独立完成V1+V2全量功能Demo开发。',
+        description: '面向中小电商商家的全链路 AI 营销平台，覆盖选品分析、内容生成、投放优化到 GEO（生成式引擎优化）完整链路，首发支持小红书 + 抖音双平台，帮助商家从选品到卖出去全流程 AI 化。',
         workItems: [
-          '<strong>全链路产品体系规划：</strong>规划五大模块，设计双路径用户体系，覆盖商家全周期。',
-          '<strong>AI 能力矩阵搭建：</strong>选品推荐引擎 + AIGC 内容生成引擎（LLM API + RAG）+ GEO 优化模块，实现完整业务闭环。',
-          '<strong>PRD 输出与 VibeCoding 开发：</strong>完成 PRD + 视觉设计规范，VibeCoding 模式完成可交互 Demo。'
+          '<strong>全链路产品体系规划：</strong>独立完成市场调研与竞品分析，规划选品分析、AIGC 内容生成、投放优化、数据看板、GEO 监测五大模块，设计双路径用户体系，覆盖商家从选品入场到日常经营全周期。',
+          '<strong>AI 能力矩阵搭建：</strong>规划选品推荐引擎（趋势预测 + 竞品对比）、AIGC 内容生成引擎（LLM API + RAG 接入爆款案例库）、GEO 优化模块（AI 搜索排名监测 + 内容适配），实现"选品→内容→投放→AI推荐"完整闭环。'
         ],
-        result: '<strong>覆盖 8 大功能模块，减少 60% 开发资源投入</strong>。',
+        result: '独立完成从市场研究、PRD 撰写到 Demo 落地的全链路交付，覆盖店铺诊断、智能选品、内容生成、数据看板等 <strong>8 大功能模块</strong>；借助 VibeCoding 模式减少 60% 开发资源投入。',
         images: [
           'images/lingxi1.png', 'images/lingxi2.png', 'images/lingxi3.png',
           'images/lingxi4.png', 'images/lingxi5.png', 'images/lingxi6.png',
@@ -3054,19 +3220,18 @@
       {
         id: 'zhike',
         icon: 'fa-graduation-cap',
-        title: '智课 · AI 智能备课助手',
+        title: '智课 · 智能 AI 备课助手',
         tag: '独立产品/开发者',
-        date: '2026.06',
+        date: '2026.04',
         color: '#f59e0b',
         tags: ['AIGC', '教育', 'SaaS'],
         tech: 'React · TypeScript · TailwindCSS',
-        description: '针对K12教师群体打造的AIGC SaaS产品，核心能力为学情追问引擎+个性化教案智能生成，通过多轮对话精准捕捉教学需求，自动输出符合课标要求的教案、课件与练习方案。全流程基于VibeCoding完成从0到1开发，3周交付7页面可交互Demo。',
+        description: '针对 K12 教师群体打造的 AIGC SaaS 产品，聚焦学情适配，实现个性化教案智能生成，全流程基于 VibeCoding 模式完成原型验证。',
         workItems: [
-          '<strong>学情追问引擎设计：</strong>采集班级学情、学生易错点、特殊教学诉求，输出附带学情标签的可编辑教案框架。',
-          '<strong>五维质量评估体系搭建：</strong>围绕教学目标、学情分析、活动设计、时间分配、评价设计实现 AI 自动打分。',
-          '<strong>全链路产品落地：</strong>独立完成 PRD 到 Demo 全链路工作。'
+          '<strong>学情追问引擎设计：</strong>独立设计学情前置追问引擎，采集班级学情、学生易错点、特殊教学诉求，输出附带学情标签的可编辑教案框架，覆盖学情追问→教案生成→Word 导出完整链路，降低教师二次改造成本。',
+          '<strong>五维质量评估体系搭建：</strong>围绕教学目标、学情分析、活动设计、时间分配、评价设计实现 AI 自动打分，支持一键采纳优化建议，独立完成 PRD 到 UI 页面全链路落地，形成生成-评分-迭代闭环。'
         ],
-        result: '<strong>覆盖 5 大功能模块</strong>，借助 VibeCoding 模式大幅减少开发资源投入。',
+        result: '实现教案生成、模板管理、AI 评分、学情报告等 <strong>7 大核心模块</strong>，产出可演示交互原型；3 周内独立完成从概念到可交互原型验证，借助 VibeCoding 减少 60% 开发资源投入。',
         images: [
           'images/zhike1.png', 'images/zhike2.png', 'images/zhike3.png',
           'images/zhike4.png', 'images/zhike5.png', 'images/zhike6.png',
@@ -3076,26 +3241,100 @@
         demoUrl: ''
       },
       {
-        id: 'travelmap',
+        id: 'creditlens',
+        icon: 'fa-scale-balanced',
+        title: '信鉴 CreditLens · 银行对公贷前尽调核验工作台',
+        tag: '独立产品/开发者',
+        date: '2026.06',
+        color: '#6366f1',
+        tags: ['金融', '风控', '核验'],
+        tech: '规则引擎 · LLM · VibeCoding',
+        description: '银行对公贷前尽调中，客户经理需人工比对 7–10 份材料。小微企业普遍存在"流水、开票、申报"三套账，同一经营指标在不同材料里数值不一致，人工逐项核对成本高、易漏。现有信贷系统只覆盖单文档识别与流程流转，跨材料一致性核验是空白。',
+        workItems: [
+          '<strong>产品定位：</strong>不做"又一个智能风控"，聚焦被忽略的核验环节。以"一致性矩阵"（行=经营维度，列=材料来源，格=数值+来源页码）作为核心界面，把分散比对收敛成一屏可判读的表，替代逐份翻材料。',
+          '<strong>需求取舍：</strong>21 条需求池按 MoSCoW 分层。问题跟进定为 Must——判定结果不闭环，产品就只是个看板；材料预检定 Should——可人工兜底；催收进 Won\'t——属贷后管理，越界。',
+          '<strong>能力边界：</strong>字段抽取、流水分类、成因解释交 LLM；数值比对、分级阈值、材料预检、状态机全部交纯代码，保证结论可复现、可审计。把"等级（差多少，客观）"与"判定（能否解释，人的结论）"拆开——同差 2 人，有劳务派遣佐证判合理、无佐证判异常。',
+          '<strong>评测体系：</strong>自建 50 户样本，两层标注（字段值 gold + 应然矛盾清单），设四项能力指标与四项业务指标，逐项对标目标值。'
+        ],
+        result: '原型覆盖 6 户完整案例、48 个核验格子、23 条矛盾，六户 12 个月流水与月均、毛利率、还款覆盖倍数全项自洽；自建 <strong>50 户评测集，字段抽取 F1 94%、矛盾召回 91%、证据链定位准确率 99%</strong>；主动披露误报率 16%（目标 15%）、报告一次通过率 68%（目标 70%）并给出改进路径。',
+        images: [
+          'images/xinjian1.png', 'images/xinjian2.png', 'images/xinjian3.png',
+          'images/xinjian4.png', 'images/xinjian5.png', 'images/xinjian6.png'
+        ],
+        demoUrl: ''
+      },
+      {
+        id: 'youju',
+        icon: 'fa-user-check',
+        title: '有据 · AI 人才评价质量检验系统',
+        tag: '个人项目',
+        date: '2026.08',
+        color: '#ec4899',
+        tags: ['HR科技', '评测', '规则引擎'],
+        tech: 'PRD · 规则引擎 · VibeCoding',
+        description: '企业普遍建立了能力模型，但主管实际评价往往只用其中两三个维度，大量评语停留在「表现优秀」这类无法核验的描述上，绩效与人才盘点因此缺乏事实支撑。市面 HR SaaS 集中在招聘、薪酬等流程环节，缺少检验「评价本身是否成立」的工具。',
+        workItems: [
+          '<strong>0→1 产品定义：</strong>分析 4 份 HR 产品 JD 与 6 家竞品，识别招聘赛道饱和、人才标准与盘点环节空白，将方向收窄到单一场景；确立「只检验不判断」的产品边界，不做自动化人事决策，规避《个人信息保护法》第 24 条合规风险。',
+          '<strong>AI 能力设计：</strong>把 LLM 限定在语义解析环节，负责将评语转为结构化事实要素，所有判定与指标由规则引擎计算，避免模型幻觉污染结论。',
+          '<strong>不确定性控制：</strong>设计置信度分档与人工修正闭环，低置信条目强制人工确认，并把「人工修正率」作为解析质量的监控指标。',
+          '<strong>指标体系：</strong>设计 L1/L2/L3 事实依据分级，将「评价是否有据」从主观判断转为可计算指标；搭建覆盖率、评价质量分、九宫格定位、争议清单四层指标，定义全部计算口径与边界条件。',
+          '<strong>原型验证：</strong>设计 12 个页面（校准线 9 个、盘点线 3 个），共用一套证据核验引擎。'
+        ],
+        result: '输出 <strong>1435 行 PRD</strong>（含数据模型、3 个状态机、Mock 数据规范与解析提示词规范），可直接交付研发；用 AI 编程工具完成可交互原型，验证 12 个页面全链路闭环；「非结构化材料 → 要素提取 → 交叉核验 → 偏差输出」方法论已复用于合同审查、信贷尽调两个项目。',
+        images: [
+          'images/youju1.png', 'images/youju2.png', 'images/youju3.png', 'images/youju4.png',
+          'images/youju5.png', 'images/youju6.png', 'images/youju7.png'
+        ],
+        demoUrl: ''
+      },
+      {
+        id: 'travel',
         icon: 'fa-map-location-dot',
         title: 'AI 旅行助手 Agent 应用',
         tag: '独立产品/开发者',
-        date: '2026.05',
+        date: '2025.06',
         color: '#a855f7',
         tags: ['Agent', 'C端', '旅行'],
         tech: 'React Native · Agent · Map',
-        description: '基于Agent编排能力打造的C端AI旅行应用，集成地图足迹打卡、心愿清单管理、AI攻略生成、智能路书规划四大核心功能，全程对话式交互。支持多轮推理与任务分发，用户可通过自然语言完成行程规划、景点筛选、路线优化等复杂旅行决策。',
+        description: '基于 Agent 编排能力打造 C 端 AI 旅行应用，集成地图足迹、心愿清单、AI 攻略、智能路书规划功能，整体采用 VibeCoding 模式完成产品验证。',
         workItems: [
-          '<strong>产品方案 + AI 行程引擎：</strong>对接大模型 API 搭建行程规划引擎，设计标准化 Prompt 模板。',
-          '<strong>方法论沉淀：</strong>总结需求拆解、Prompt 编写、AI 输出验证的实操经验。'
+          '<strong>产品方案 + AI 行程引擎：</strong>独立完成功能定义与交互设计，以自然语言驱动需求输出。对接大模型 API 搭建行程规划引擎，设计标准化 Prompt 模板解析目的地、天数、偏好等输入，输出可落地的结构化出行路书方案。',
+          '<strong>方法论沉淀：</strong>总结需求拆解粒度、Prompt 编写规范、AI 输出验证、快速迭代修正的实操经验，沉淀可复用的 AI 辅助开发方法论。'
         ],
-        result: '<strong>1 周完成从概念到可演示 Demo，开发效率提升 60%</strong>。',
+        result: '无外部开发资源投入，<strong>1 周完成从概念到可演示 Demo</strong>，验证 Agent 架构在 C 端场景落地可行性；AI 辅助开发工作流复用于多个 MVP 项目，整体开发效率提升 60%。',
         images: [
           'images/store-tag-14.png', 'images/store-tag-15.png', 'images/store-tag-16.png'
         ],
         demoUrl: ''
+      },
+      {
+        id: 'crm',
+        icon: 'fa-address-book',
+        title: '循迹 CRM · SalesTrace',
+        tag: '独立产品/开发者',
+        date: '2026.10',
+        color: '#0ea5e9',
+        tags: ['B2B', 'CRM', 'AI'],
+        tech: 'Next.js · TypeScript · VibeCoding',
+        description: '面向中小 B2B 企业的 AI 销售 CRM。切入点是调研得出的一个反常识结论：CRM 落地失败率高达 30–70%，常见归因是"填表太麻烦"，但真正的根子是激励错位——录入的收益归管理者，成本却由一线销售承担。因此产品要做两件事：降低录入成本，同时让录入对销售本人有用。全流程基于 VibeCoding 独立完成从 0 到 1 的设计与开发。',
+        workItems: [
+          '<strong>价值重构：</strong>定位从"降低录入摩擦"改为"让录入对销售本人有用"。AI 的产出重心在结构化字段，包括预算、决策人、竞品、风险信号等，并不以摘要为主；这些字段直接驱动商机风险判定与预测，销售记录完成后就能看到商机状态的变化。',
+          '<strong>交互取舍：</strong>AI 不做独立入口，嵌进"记录跟进"这个必经动作。销售粘贴沟通原始记录，30 秒输出可编辑的纪要、关键信息与下一步动作，单次录入从 5 分钟压缩至 30 秒。',
+          '<strong>边界设计：</strong>字段抽取交大模型，评分加权、停滞判定、阶段状态机、回款核对交纯代码，保证结论可复现。所有字段带 has_signal 标记，模型不确定时返回 false，抽不到就不填。',
+          '<strong>效果度量：</strong>设计 ai_accepted（原样采纳率）与 edit_ratio（编辑幅度）两个埋点，把 prompt 迭代从主观调优变成数据驱动；AI 不可用时降级为手动填写，流程不中断。'
+        ],
+        result: '交付 <strong>8 个页面、9 张表、12 条设计决策记录</strong>；演示数据全项自洽：17 条在途商机 2482 万，4 条赢单与 4 份合同、11 期回款逐笔对齐，可当场点击验证。',
+        images: [
+          'images/xunji1.png', 'images/xunji2.png', 'images/xunji3.png', 'images/xunji4.png',
+          'images/xunji5.png', 'images/xunji6.png', 'images/xunji7.png', 'images/xunji8.png'
+        ],
+        demoUrl: ''
       }
     ];
+
+    // 项目展示顺序（对外展示以此为准）
+    const projectOrder = ['contracthub', 'valuation', 'crm', 'lingxi', 'youju', 'creditlens', 'zhike', 'travel'];
+    projects.sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
 
     // 当前详情模态框状态
     let modalProjectIndex = 0;
@@ -3108,7 +3347,9 @@
       container.innerHTML = projects.map((p, i) => `
         <div class="project-row${i % 2 === 1 ? ' reverse' : ''}" data-index="${i}">
           <div class="project-screenshot">
-            <img src="${p.images[0]}" alt="${p.title}">
+            ${p.images && p.images.length
+              ? `<img src="${p.images[0]}" alt="${p.title}">`
+              : `<div class="shot-empty"><i class="fas fa-image"></i><span>截图待补充</span></div>`}
           </div>
           <div class="project-info">
             <div class="project-color-bar" style="background:${p.color}"></div>
@@ -3165,12 +3406,24 @@
 
       // 缩略图行
       const thumbs = document.getElementById('dmThumbs');
-      thumbs.innerHTML = p.images.map((src, i) => `
+      const hasImages = p.images && p.images.length > 0;
+      thumbs.innerHTML = hasImages ? p.images.map((src, i) => `
         <img src="${src}" alt="缩略图${i + 1}" class="${i === modalImageIndex ? 'active' : ''}" data-index="${i}">
-      `).join('');
+      `).join('') : '';
       thumbs.querySelectorAll('img').forEach(img => {
         img.addEventListener('click', () => dmSwitchImage(parseInt(img.dataset.index)));
       });
+
+      // 无截图时展示占位
+      const mainImg = document.getElementById('dmMainImg');
+      const mainEmpty = document.getElementById('dmMainEmpty');
+      const prevBtn = document.getElementById('dmPrev');
+      const nextBtn = document.getElementById('dmNext');
+      if (mainImg) mainImg.style.display = hasImages ? '' : 'none';
+      if (mainEmpty) mainEmpty.style.display = hasImages ? 'none' : 'flex';
+      if (prevBtn) prevBtn.style.display = hasImages ? '' : 'none';
+      if (nextBtn) nextBtn.style.display = hasImages ? '' : 'none';
+      if (thumbs) thumbs.style.display = hasImages ? '' : 'none';
 
       dmUpdateMainImage();
 
@@ -3246,6 +3499,42 @@
       openProjectDemo(modalProjectIndex);
     });
 
+    // 下载简历：转为二进制 Blob，强制浏览器保存而非打开 PDF 预览
+    const downloadBtn = document.getElementById('downloadBtn');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', async (e) => {
+        // file:// 直接打开页面时 fetch 会被 CORS 拦截，改为浏览器直接打开 PDF
+        if (location.protocol === 'file:') {
+          e.preventDefault();
+          window.open(downloadBtn.href, '_blank');
+          return;
+        }
+        e.preventDefault();
+        const original = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 准备下载...';
+        try {
+          const response = await fetch(downloadBtn.href, { cache: 'no-store' });
+          if (!response.ok) throw new Error('简历文件加载失败');
+          const buffer = await response.arrayBuffer();
+          const blob = new Blob([buffer], { type: 'application/octet-stream' });
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = objectUrl;
+          link.download = '李勰简历.pdf';
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        } catch (error) {
+          // 兜底：直接打开 PDF，避免只弹失败提示
+          window.open(downloadBtn.href, '_blank');
+        } finally {
+          downloadBtn.innerHTML = original;
+        }
+      });
+    }
+
     // 键盘左右键：详情模态框打开时切换截图
     document.addEventListener('keydown', (e) => {
       const dm = document.getElementById('detailModal');
@@ -3264,6 +3553,31 @@
         openDetailModal(idx);
       });
     });
+
+    // 相寓小程序：桌面浏览器无法直达，点击复制小程序路径，供微信内打开
+    const mpCard = document.getElementById('mpCard');
+    if (mpCard) {
+      mpCard.addEventListener('click', () => {
+        const path = '#小程序://相寓/' + mpCard.dataset.mp;
+        const tag = mpCard.querySelector('.rel-tag');
+        const tip = () => {
+          const old = tag.textContent;
+          tag.textContent = '已复制 · 请到微信中打开';
+          setTimeout(() => { tag.textContent = old; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(path).then(tip).catch(tip);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = path;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          tip();
+        }
+      });
+    }
 
     // 兼容旧 openProjectModal 调用（来自其他区域）
     function openProjectModal(key, data, withDemo) {
@@ -3362,10 +3676,10 @@
       { label: '数据分析', score: 0.85, full: '数据分析能力' },
       { label: '项目管理', score: 0.82, full: '项目管理能力' }
     ];
-    // 优势卡片 → 雷达维度索引映射
-    // 复合型AI产品专家 → AI产品[0]；架构设计与平台化 → 架构设计[3]；数据分析与驱动 → 数据分析[4]
-    // 技术栈与高效交付 → 全链路交付[1]；专业认证 → 项目管理[5]
-    const advCardToRadar = [0, 3, 4, 1, 5];
+    // 优势卡片 → 雷达维度索引映射（7 卡对应 6 维，维度 1 由两张卡共享）
+    // 实战背景→全链路交付[1]；业务洞察→AI产品[0]；AI产品规划架构→架构设计[3]
+    // 技术转译→前端开发[2]；专业资质→全链路交付[1]；评测风控→数据分析[4]；项目统筹→项目管理[5]
+    const advCardToRadar = [1, 0, 3, 2, 1, 4, 5];
     const radarColors = {
       grid: 'rgba(37, 99, 235, 0.08)',
       axis: 'rgba(37, 99, 235, 0.15)',
@@ -3640,10 +3954,13 @@
       if (newHover !== radarHoverIndex) {
         radarHoverIndex = newHover;
         drawRadar(1, radarHoverIndex);
-        // 雷达维度 → 卡片：仅映射维度有对应卡片时才高亮
-        const cardIdx = advCardToRadar.indexOf(radarHoverIndex);
+        // 雷达维度 → 卡片：一个维度可能对应多张卡，全部高亮
+        const cardIdxs = advCardToRadar.reduce((acc, v, i) => {
+          if (v === radarHoverIndex) acc.push(i);
+          return acc;
+        }, []);
         document.querySelectorAll('.advantage-card').forEach((card, i) => {
-          card.classList.toggle('active', i === cardIdx && cardIdx >= 0);
+          card.classList.toggle('active', cardIdxs.indexOf(i) > -1);
         });
       }
     });

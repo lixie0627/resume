@@ -2,4 +2,5 @@
 .vscode/
 *.specstory/
 server.py
+deepseek_key.txt
 resume/server.py
