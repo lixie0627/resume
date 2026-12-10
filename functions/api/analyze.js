@@ -99,7 +99,7 @@ export async function onRequest(context) {
 
     if (!upstream.ok) {
       const detail = await upstream.text();
-      return jsonResponse({ error: `API请求失败: ${upstream.status}`, detail: detail.slice(0, 200), keyLen: apiKey.length, keyHead: apiKey.slice(0, 3) }, upstream.status);
+      return jsonResponse({ error: `API请求失败: ${upstream.status}`, detail: detail.slice(0, 200) }, upstream.status);
     }
 
     const data = await upstream.json();
