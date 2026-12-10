@@ -52,7 +52,9 @@ export async function onRequest(context) {
     return jsonResponse({ error: 'Method Not Allowed' }, 405);
   }
 
-  const apiKey = (env.DEEPSEEK_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+  const rawKey = (env.DEEPSEEK_API_KEY || '').trim();
+  const keyMatch = rawKey.match(/sk-[A-Za-z0-9]+/);
+  const apiKey = keyMatch ? keyMatch[0] : rawKey;
   if (!apiKey) {
     return jsonResponse({ error: '未配置 DEEPSEEK_API_KEY 环境变量' }, 500);
   }
@@ -96,7 +98,7 @@ export async function onRequest(context) {
 
     if (!upstream.ok) {
       const detail = await upstream.text();
-      return jsonResponse({ error: `API请求失败: ${upstream.status}`, detail: detail.slice(0, 200) }, upstream.status);
+      return jsonResponse({ error: `API请求失败: ${upstream.status}`, detail: detail.slice(0, 200), keyLen: apiKey.length, keyHead: apiKey.slice(0, 3) }, upstream.status);
     }
 
     const data = await upstream.json();
