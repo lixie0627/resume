@@ -52,7 +52,8 @@ export async function onRequest(context) {
     return jsonResponse({ error: 'Method Not Allowed' }, 405);
   }
 
-  const rawKey = (env.DEEPSEEK_API_KEY || '').trim();
+  // 清洗：去掉所有空白、不可见字符与引号，再提取 sk- 开头的 Key
+  const rawKey = (env.DEEPSEEK_API_KEY || '').replace(/[^\x21-\x7E]/g, '').replace(/["']/g, '');
   const keyMatch = rawKey.match(/sk-[A-Za-z0-9]+/);
   const apiKey = keyMatch ? keyMatch[0] : rawKey;
   if (!apiKey) {
