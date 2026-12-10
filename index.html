@@ -2810,6 +2810,10 @@
   </div>
 
   <script>
+    // 线上 JD 匹配后端地址：部署 Vercel 云函数后填入，如 'https://xxx.vercel.app'
+    // 留空则使用同源 /api/analyze（本地 server.py 模式）
+    window.MATCH_API_BASE = '';
+
     // 导航切换
     const navItems = document.querySelectorAll('.nav-item');
     const sections = document.querySelectorAll('.section');
@@ -2919,7 +2923,8 @@
     };
 
     async function analyzeJD(jdText) {
-      const response = await fetch('/api/analyze', {
+      const apiBase = (window.MATCH_API_BASE || '').replace(/\/$/, '');
+      const response = await fetch(apiBase + '/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jd: jdText })
