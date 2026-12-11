@@ -2114,6 +2114,18 @@
         flex-direction: row;
         align-items: center;
       }
+      /* 移动端联系下拉改为向上展开，避免被 .section 的横向裁切隐藏 */
+      .contact-dropdown {
+        top: auto;
+        bottom: calc(100% + 8px);
+        left: auto;
+        right: 0;
+        transform: translateY(4.8px);
+        max-width: calc(100vw - 48px);
+      }
+      .contact-dropdown.show {
+        transform: translateY(0);
+      }
     }
 
     @media (max-width: 614px) {
